@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import mangLogo from '../assets/sponsor-mang.png'
 import seaSafeLogo from '../assets/sponsor-project-seasafe.png'
-import elcLogo from '../assets/sponsor-elc.png'
-import wabassoLogo from '../assets/sponsor-wabasso-school-of-fish.png'
 import waterwayCleanupFlyer from '../assets/waterway-cleanup-flyer.jpg'
-import wabassoVolunteerForm from '../assets/wabasso-volunteer-form.jpg'
+import kidsFishingClinicPhoto from '../assets/kids-fishing-clinic-2026.jpg'
 import { useRoster } from '../data/roster.js'
 import { useAdminAuth } from '../data/auth.js'
 import { useTrashLog, addTrashEntry, removeTrashEntry } from '../data/trashLog.js'
@@ -20,27 +18,9 @@ const projects = [
     title: 'Kids Fishing Clinic',
     status: '8am-11am, November 28, 2026',
     location: 'Vero Beach, FL',
-    description:
-      'Club members partner with the Environmental Learning Center (ELC) and the Wabasso School of Fish to mentor local kids on casting, knot-tying, and basic tackle at a hands-on fishing clinic.',
     hours: '3 Service Hours',
-    agenda: [{ text: 'https://www.discoverelc.org/family-fishing-day/', href: 'https://www.discoverelc.org/family-fishing-day/' }],
-    flyer: '/wabasso-volunteer-form.pdf',
-    flyerImage: wabassoVolunteerForm,
-    flyerAlt: 'Wabasso School of Fish Kids Fishing Day volunteer sign-up and liability waiver form',
-    sponsors: [
-      {
-        logo: elcLogo,
-        alt: 'Environmental Learning Center logo',
-        href: 'https://www.discoverelc.org/',
-        imgClassName: 'volunteer-card__sponsor-img--small',
-      },
-      {
-        logo: wabassoLogo,
-        alt: 'Wabasso School of Fish logo',
-        href: 'https://www.wabassoschooloffish.org/',
-        imgClassName: 'volunteer-card__sponsor-img--small',
-      },
-    ],
+    photo: kidsFishingClinicPhoto,
+    photoAlt: 'Kids Fishing Clinic 2026 collage of club members fishing with local kids',
   },
   {
     title: 'Virtual Waterway Clean-up',
@@ -322,6 +302,9 @@ function Volunteer() {
               {p.location && <span className="volunteer-card__location">{p.location}</span>}
             </div>
             <h3>{p.title}</h3>
+            {p.photo && (
+              <img className="volunteer-card__photo" src={p.photo} alt={p.photoAlt || p.title} />
+            )}
             {(p.trashLog || p.flyerImage) && (
               <div className="volunteer-card__media">
                 {p.trashLog && !trashLoading && (
