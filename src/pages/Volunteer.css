@@ -156,16 +156,21 @@
   gap: 0.75rem;
 }
 
-.volunteer-card__media .volunteer-card__thumb {
-  flex: 0 0 180px;
-  width: 180px;
+.volunteer-card__media > .volunteer-card__thumb {
+  flex: 1 1 0;
+  width: auto;
 }
 
 .volunteer-card__media-trash {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  flex: 0 0 180px;
+  flex: 1 1 0;
+}
+
+.volunteer-card__media-trash .volunteer-card__thumb {
+  flex: none;
+  width: 100%;
 }
 
 .volunteer-card__log-btn {
@@ -191,8 +196,6 @@
 }
 
 @media (max-width: 480px) {
-  .volunteer-card__media .volunteer-card__thumb,
-  .volunteer-card__media-trash,
   .volunteer-card__media-sponsors {
     flex: 0 0 140px;
     width: 140px;
