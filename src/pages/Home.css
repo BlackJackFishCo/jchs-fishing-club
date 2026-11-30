@@ -118,7 +118,7 @@
   align-items: center;
   gap: 1rem;
   padding: 2rem 1.25rem;
-  background: var(--color-black);
+  background: #ffffff;
 }
 
 .home-trash-cta__logo {
