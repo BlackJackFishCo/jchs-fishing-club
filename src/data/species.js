@@ -25,7 +25,7 @@ const SALTWATER_SPECIES = [
   'Spotted Seatrout',
   'Whiting',
   'Flounder',
-  'White Grunt',
+  'Grunt',
   'Crevalle Jack',
   'Blue Runner',
   'Ladyfish',
