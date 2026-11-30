@@ -29,7 +29,7 @@ const SALTWATER_SPECIES = [
   'Crevalle Jack',
   'Blue Runner',
   'Ladyfish',
-  'Little Tunny / Bonita',
+  'Bonita',
   'King Mackerel',
   'Spanish Mackerel',
   'Permit',
