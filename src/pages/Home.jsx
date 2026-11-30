@@ -69,11 +69,17 @@ function Home() {
       </section>
 
       <section className="home-trash-cta">
-        <img
-          src={waterwayCleanupLogo}
-          alt="Waterway Clean-up December 2026"
-          className="home-trash-cta__logo"
-        />
+        <Link
+          to="/volunteer?logTrash=1"
+          aria-label="Log Your Trash Photos Here"
+          className="home-trash-cta__logo-link"
+        >
+          <img
+            src={waterwayCleanupLogo}
+            alt="Waterway Clean-up December 2026"
+            className="home-trash-cta__logo"
+          />
+        </Link>
         <Link to="/volunteer?logTrash=1" className="btn btn-solid home-trash-cta__link">
           Log Your Trash Photos Here
         </Link>

@@ -123,6 +123,16 @@
   background: #ffffff;
 }
 
+.home-trash-cta__logo-link {
+  display: flex;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.home-trash-cta__logo-link:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
 .home-trash-cta__logo {
   width: min(180px, 42vw);
   height: auto;
