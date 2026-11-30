@@ -7,6 +7,7 @@ import captainsForCleanWaterLogo from '../assets/sponsor-captains-for-clean-wate
 import fwcLogo from '../assets/fwc-logo.png'
 import ccaStarLogo from '../assets/sponsor-cca-star.png'
 import doaLuresLogo from '../assets/sponsor-doa-lures.png'
+import waterwayCleanupLogo from '../assets/waterway-cleanup-december-logo.png'
 import heroBackgroundMobile from '../assets/mangrove-roots.jpg'
 import heroBackgroundDesktop from '../assets/home-hero-desktop.jpg'
 import './Home.css'
@@ -65,6 +66,17 @@ function Home() {
             fill="rgba(245, 197, 24, 0.35)"
           />
         </svg>
+      </section>
+
+      <section className="home-trash-cta">
+        <img
+          src={waterwayCleanupLogo}
+          alt="Waterway Clean-up December 2026"
+          className="home-trash-cta__logo"
+        />
+        <Link to="/volunteer?logTrash=1" className="btn btn-solid home-trash-cta__link">
+          Log Your Trash Photos Here
+        </Link>
       </section>
 
       <section className="home-white-section">
