@@ -77,6 +77,14 @@ function Home() {
         <Link to="/volunteer?logTrash=1" className="btn btn-solid home-trash-cta__link">
           Log Your Trash Photos Here
         </Link>
+        <a
+          href="/jchsfc-waterway-cleanup-flyer.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-solid home-trash-cta__link"
+        >
+          Learn How to Participate
+        </a>
       </section>
 
       <section className="home-white-section">
