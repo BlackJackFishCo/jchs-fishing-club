@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import mangLogo from '../assets/sponsor-mang.png'
 import seaSafeLogo from '../assets/sponsor-project-seasafe.png'
 import waterwayCleanupFlyer from '../assets/waterway-cleanup-flyer.jpg'
@@ -261,8 +262,21 @@ function TrashLogModal({ entries, loading, onClose }) {
 }
 
 function Volunteer() {
-  const [trashModalOpen, setTrashModalOpen] = useState(false)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [trashModalOpen, setTrashModalOpen] = useState(() => searchParams.get('logTrash') === '1')
   const { entries: trashEntries, loading: trashLoading } = useTrashLog()
+
+  useEffect(() => {
+    if (searchParams.get('logTrash')) {
+      setSearchParams(
+        (prev) => {
+          prev.delete('logTrash')
+          return prev
+        },
+        { replace: true },
+      )
+    }
+  }, [searchParams, setSearchParams])
 
   return (
     <div className="page volunteer-page">
