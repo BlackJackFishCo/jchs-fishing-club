@@ -118,7 +118,7 @@
   align-items: center;
   gap: 1rem;
   padding: 2rem 1.25rem;
-  background: linear-gradient(180deg, var(--color-royal-dim), var(--color-black-soft));
+  background: var(--color-black);
 }
 
 .home-trash-cta__logo {
