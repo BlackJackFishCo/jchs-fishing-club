@@ -318,13 +318,14 @@ function SpeciesCard({ entry, onEdit }) {
   )
 }
 
-function CategorySection({ category, entries, onEdit }) {
+function CategorySection({ category, entries, onEdit, headerRight }) {
   return (
     <section className="species-category">
       <div className="species-category__head">
         <h2 className="species-category__title">
           {category} - Log Your Catch Here - Click on Species Caught
         </h2>
+        {headerRight}
       </div>
       <div className="species-grid">
         {entries.map((entry) => (
@@ -362,6 +363,57 @@ function Species() {
     : board
   const caughtCount = displayBoard.filter((r) => r.submissions.length > 0).length
   const pct = Math.round((caughtCount / TOTAL_SPECIES) * 100)
+
+  const viewingFilter = (
+    <details className="species-filter-details" ref={viewFilterRef}>
+      <summary className="species-filter-summary">
+        <span>
+          Viewing: <strong>{viewingLabel}</strong>
+        </span>
+        <svg
+          className="species-rules__chevron"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          aria-hidden="true"
+        >
+          <path
+            d="M6 9l6 6 6-6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </summary>
+      <fieldset className="species-angler-picker">
+        <legend>Viewing</legend>
+        <label className="species-angler-picker__option">
+          <input
+            type="radio"
+            name="viewAngler"
+            value=""
+            checked={viewAnglerId === ''}
+            onChange={() => selectViewAngler('')}
+          />
+          <span className="species-angler-picker__name">All Participants</span>
+        </label>
+        {activeRoster.map((r) => (
+          <label key={r.id} className="species-angler-picker__option">
+            <input
+              type="radio"
+              name="viewAngler"
+              value={r.id}
+              checked={viewAnglerId === r.id}
+              onChange={() => selectViewAngler(r.id)}
+            />
+            <span className="species-angler-picker__name">{r.name}</span>
+          </label>
+        ))}
+      </fieldset>
+    </details>
+  )
 
   return (
     <div className="page species-page">
@@ -438,54 +490,6 @@ function Species() {
             )}
           </div>
           <div className="species-rules__side">
-            <details className="species-filter-details" ref={viewFilterRef}>
-              <summary className="species-filter-summary">
-                <span>
-                  Viewing: <strong>{viewingLabel}</strong>
-                </span>
-                <svg
-                  className="species-rules__chevron"
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M6 9l6 6 6-6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </summary>
-              <fieldset className="species-angler-picker">
-                <legend>Viewing</legend>
-                <label className="species-angler-picker__option">
-                  <input
-                    type="radio"
-                    name="viewAngler"
-                    value=""
-                    checked={viewAnglerId === ''}
-                    onChange={() => selectViewAngler('')}
-                  />
-                  <span className="species-angler-picker__name">All Participants</span>
-                </label>
-                {activeRoster.map((r) => (
-                  <label key={r.id} className="species-angler-picker__option">
-                    <input
-                      type="radio"
-                      name="viewAngler"
-                      value={r.id}
-                      checked={viewAnglerId === r.id}
-                      onChange={() => selectViewAngler(r.id)}
-                    />
-                    <span className="species-angler-picker__name">{r.name}</span>
-                  </label>
-                ))}
-              </fieldset>
-            </details>
             <a
               className="fish-id-box"
               href="https://myfwc.com/wildlifehabitats/profiles/#!categoryid=1306&subcategoryid=&status="
@@ -532,12 +536,13 @@ function Species() {
       {loading ? (
         <p className="species-page__loading">Loading catch board…</p>
       ) : (
-        CATEGORIES.map((category) => (
+        CATEGORIES.map((category, i) => (
           <CategorySection
             key={category}
             category={category}
             entries={displayBoard.filter((r) => r.category === category)}
             onEdit={(entry) => setEditingId(entry.id)}
+            headerRight={i === 0 ? viewingFilter : undefined}
           />
         ))
       )}

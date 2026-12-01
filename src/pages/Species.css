@@ -8,6 +8,8 @@
 .species-filter-details {
   width: 220px;
   max-width: 100%;
+  margin-left: auto;
+  flex-shrink: 0;
   border: 1px solid rgba(245, 197, 24, 0.3);
   border-radius: var(--radius);
   background: var(--color-black-soft);
@@ -266,7 +268,8 @@
 
 .species-category__head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1rem;
