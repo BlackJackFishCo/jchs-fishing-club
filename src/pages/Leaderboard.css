@@ -142,11 +142,17 @@
 
 .leaderboard-row__count {
   flex-shrink: 0;
-  font-family: var(--font-eyebrow);
-  font-size: 1.3rem;
-  letter-spacing: 0.04em;
-  color: var(--color-gold-soft);
+  font-family: Georgia, serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--color-gold);
   white-space: nowrap;
+}
+
+.leaderboard-row__count span {
+  font-size: 1.2rem;
+  color: var(--color-muted);
+  font-weight: 400;
 }
 
 .leaderboard-row__species {
