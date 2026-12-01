@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { TOTAL_SPECIES, CATEGORIES, useSpeciesBoard, addSubmission, removeSubmission } from '../data/species.js'
 import { useRoster } from '../data/roster.js'
 import { useAdminAuth } from '../data/auth.js'
+import snookGauge from '../assets/snook-ticker-gauge.png'
 import './Species.css'
 
 const UPLOAD_PASSCODE = '2026'
@@ -431,8 +432,16 @@ function Species() {
         <div className="ticker__count">
           {caughtCount} <span>/ {TOTAL_SPECIES}</span>
         </div>
-        <div className="ticker__bar">
-          <div className="ticker__fill" style={{ width: `${pct}%` }} />
+        <div className="ticker__bar-wrap">
+          <div className="ticker__bar">
+            <div className="ticker__fill" style={{ width: `${pct}%` }} />
+          </div>
+          <img
+            className="ticker__gauge"
+            src={snookGauge}
+            alt=""
+            style={{ left: `${pct}%` }}
+          />
         </div>
         <div className="ticker__pct">{pct}% complete</div>
       </div>
