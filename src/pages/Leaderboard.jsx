@@ -118,7 +118,7 @@ function Leaderboard() {
                     <span className="leaderboard-row__fill" style={{ width: `${pct}%` }} />
                   </span>
                   <span className="leaderboard-row__count">
-                    {r.distinctSpecies} / {TOTAL_SPECIES}
+                    {r.distinctSpecies} <span>/ {TOTAL_SPECIES}</span>
                   </span>
                 </div>
 
