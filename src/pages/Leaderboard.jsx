@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useRoster } from '../data/roster.js'
 import { useSpeciesBoard, TOTAL_SPECIES } from '../data/species.js'
 import './Leaderboard.css'
@@ -17,10 +18,35 @@ function ordinal(n) {
   }
 }
 
+function SpeciesModal({ angler, onClose }) {
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal card" onClick={(e) => e.stopPropagation()}>
+        <h3>{angler.name}</h3>
+
+        <div className="modal__divider">Species Caught ({angler.speciesCaught.length})</div>
+
+        <ul className="leaderboard-row__species">
+          {angler.speciesCaught.map((species) => (
+            <li key={species}>{species}</li>
+          ))}
+        </ul>
+
+        <div className="modal__actions">
+          <button type="button" className="btn" onClick={onClose}>
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Leaderboard() {
   const { roster, loading: rosterLoading } = useRoster()
   const { board, loading: boardLoading } = useSpeciesBoard()
   const loading = rosterLoading || boardLoading
+  const [expandedAngler, setExpandedAngler] = useState(null)
 
   const allCatches = board.flatMap((entry) =>
     entry.submissions.map((sub) => ({ ...sub, species: entry.species })),
@@ -63,11 +89,29 @@ function Leaderboard() {
         <ol className="leaderboard-list">
           {rows.map((r, i) => {
             const pct = Math.round((r.distinctSpecies / TOTAL_SPECIES) * 100)
+            const hasCatches = r.speciesCaught.length > 0
+            const isTop3 = i < 3 && hasCatches
             return (
-              <li key={r.id} className="leaderboard-row">
+              <li
+                key={r.id}
+                className={`leaderboard-row${isTop3 ? ' leaderboard-row--top3' : ''}${hasCatches ? ' leaderboard-row--clickable' : ''}`}
+                onClick={hasCatches ? () => setExpandedAngler(r) : undefined}
+                role={hasCatches ? 'button' : undefined}
+                tabIndex={hasCatches ? 0 : undefined}
+                onKeyDown={
+                  hasCatches
+                    ? (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          setExpandedAngler(r)
+                        }
+                      }
+                    : undefined
+                }
+              >
                 <div className="leaderboard-row__top">
-                  <span className="leaderboard-row__rank">
-                    {r.distinctSpecies > 0 ? ordinal(i + 1) : ''}
+                  <span className={`leaderboard-row__rank${hasCatches ? '' : ' leaderboard-row__rank--empty'}`}>
+                    {hasCatches ? ordinal(i + 1) : ''}
                   </span>
                   <span className="leaderboard-row__name">{r.name}</span>
                   <span className="leaderboard-row__bar">
@@ -78,19 +122,19 @@ function Leaderboard() {
                   </span>
                 </div>
 
-                {r.speciesCaught.length > 0 ? (
-                  <ul className="leaderboard-row__species">
-                    {r.speciesCaught.map((species) => (
-                      <li key={species}>{species}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="leaderboard-row__empty">No catches logged yet.</p>
-                )}
+                <p className="leaderboard-row__hint">
+                  {hasCatches
+                    ? `${r.speciesCaught.length} species caught — tap to view`
+                    : 'No catches logged yet.'}
+                </p>
               </li>
             )
           })}
         </ol>
+      )}
+
+      {expandedAngler && (
+        <SpeciesModal angler={expandedAngler} onClose={() => setExpandedAngler(null)} />
       )}
     </div>
   )

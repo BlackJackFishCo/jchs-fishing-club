@@ -55,7 +55,27 @@
   gap: 0.75rem;
   padding: 0.9rem 1.25rem;
   background: linear-gradient(180deg, var(--color-royal-dim), var(--color-black-soft));
+  border: 1px solid transparent;
   border-radius: var(--radius);
+}
+
+.leaderboard-row--clickable {
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.leaderboard-row--clickable:hover,
+.leaderboard-row--clickable:focus-visible {
+  border-color: rgba(245, 197, 24, 0.4);
+  box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.25);
+  outline: none;
+}
+
+.leaderboard-row--top3 {
+  position: relative;
+  border-color: var(--color-gold);
+  background: linear-gradient(180deg, rgba(245, 197, 24, 0.18), var(--color-black-soft));
+  box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.4), 0 8px 24px rgba(245, 197, 24, 0.18);
 }
 
 .leaderboard-row__top {
@@ -66,16 +86,29 @@
 
 .leaderboard-row__rank {
   flex-shrink: 0;
-  width: 2.8rem;
-  font-family: var(--font-brand);
-  font-size: 1.3rem;
-  color: var(--color-gold-soft);
+  min-width: 2.8rem;
   text-align: center;
+  font-family: var(--font-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-gold-soft);
+  background: rgba(245, 197, 24, 0.1);
+  border: 1px solid rgba(245, 197, 24, 0.3);
+  border-radius: 999px;
+  padding: 0.3rem 0.5rem;
 }
 
-.leaderboard-row:first-child .leaderboard-row__rank {
-  font-size: 1.6rem;
-  color: var(--color-gold);
+.leaderboard-row--top3 .leaderboard-row__rank {
+  color: var(--color-black);
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.leaderboard-row__rank--empty {
+  background: none;
+  border-color: transparent;
 }
 
 .leaderboard-row__name {
@@ -93,16 +126,18 @@
 .leaderboard-row__bar {
   flex: 2 1 100px;
   min-width: 80px;
-  height: 10px;
+  height: 12px;
   background: rgba(255, 255, 255, 0.08);
   border-radius: 999px;
   overflow: hidden;
+  border: 1px solid rgba(245, 197, 24, 0.25);
 }
 
 .leaderboard-row__fill {
   display: block;
   height: 100%;
   background: linear-gradient(90deg, var(--color-royal-light), var(--color-gold));
+  transition: width 0.3s ease;
 }
 
 .leaderboard-row__count {
@@ -117,8 +152,7 @@
 .leaderboard-row__species {
   list-style: none;
   margin: 0;
-  padding: 0.75rem 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -134,7 +168,7 @@
   font-size: 0.78rem;
 }
 
-.leaderboard-row__empty {
+.leaderboard-row__hint {
   margin: 0;
   padding-top: 0.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
