@@ -16,6 +16,8 @@
 .species-filter {
   align-items: flex-end;
   min-width: 200px;
+  max-height: 320px;
+  overflow-y: auto;
 }
 
 .species-page__intro {

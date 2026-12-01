@@ -367,17 +367,31 @@ function Species() {
           </p>
         </div>
         <div className="species-page__right">
-          <label className="field species-filter">
-            <span>Viewing</span>
-            <select value={viewAnglerId} onChange={(e) => setViewAnglerId(e.target.value)}>
-              <option value="">All Participants</option>
-              {activeRoster.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <fieldset className="species-angler-picker species-filter">
+            <legend>Viewing</legend>
+            <label className="species-angler-picker__option">
+              <input
+                type="radio"
+                name="viewAngler"
+                value=""
+                checked={viewAnglerId === ''}
+                onChange={() => setViewAnglerId('')}
+              />
+              <span className="species-angler-picker__name">All Participants</span>
+            </label>
+            {activeRoster.map((r) => (
+              <label key={r.id} className="species-angler-picker__option">
+                <input
+                  type="radio"
+                  name="viewAngler"
+                  value={r.id}
+                  checked={viewAnglerId === r.id}
+                  onChange={() => setViewAnglerId(r.id)}
+                />
+                <span className="species-angler-picker__name">{r.name}</span>
+              </label>
+            ))}
+          </fieldset>
         </div>
       </div>
 
