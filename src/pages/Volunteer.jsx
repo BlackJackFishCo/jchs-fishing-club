@@ -405,7 +405,7 @@ function Volunteer() {
       </div>
 
       <section className="card volunteer-cta">
-        <h3>Want to help organize a project?</h3>
+        <h3>Have an idea or want to help organize a project?</h3>
         <p>Talk to your club officers to get a project added to this page.</p>
       </section>
 
