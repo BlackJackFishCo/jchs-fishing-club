@@ -144,7 +144,6 @@ const months = [
     date: '18',
     year: '2027',
     agenda: [
-      'Make-up meeting for the postponed December meeting.',
       'Guest Speaker Aaron Benzrihem from Abenz Fishing — content creator on abenzfishing.com and @AbenzFishing',
     ],
     sponsors: [
