@@ -204,19 +204,22 @@ function TrashLogModal({ entries, loading, onClose }) {
               No roster entries yet. Ask a club admin to add anglers before trash can be logged.
             </p>
           ) : (
-            <label className="field">
-              <span>Club Member</span>
-              <select value={anglerId} onChange={(e) => setAnglerId(e.target.value)} required>
-                <option value="" disabled>
-                  Select your name
-                </option>
-                {activeRoster.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <fieldset className="species-angler-picker">
+              <legend>Club Member</legend>
+              {activeRoster.map((r) => (
+                <label key={r.id} className="species-angler-picker__option">
+                  <input
+                    type="radio"
+                    name="trashAngler"
+                    value={r.id}
+                    checked={anglerId === r.id}
+                    onChange={() => setAnglerId(r.id)}
+                    required
+                  />
+                  <span className="species-angler-picker__name">{r.name}</span>
+                </label>
+              ))}
+            </fieldset>
           )}
 
           <label className="field">
