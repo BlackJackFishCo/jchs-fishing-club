@@ -5,16 +5,9 @@
   gap: 1.5rem;
 }
 
-.species-page__right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.75rem;
-  flex-shrink: 0;
-}
-
 .species-filter-details {
-  min-width: 220px;
+  width: 220px;
+  max-width: 100%;
   border: 1px solid rgba(245, 197, 24, 0.3);
   border-radius: var(--radius);
   background: var(--color-black-soft);
@@ -112,10 +105,6 @@
     align-items: center;
     text-align: center;
     margin-bottom: 1.25rem;
-  }
-
-  .species-page__right {
-    align-items: center;
   }
 
   .species-filter-details {
