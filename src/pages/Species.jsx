@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { TOTAL_SPECIES, CATEGORIES, useSpeciesBoard, addSubmission, removeSubmission } from '../data/species.js'
 import { useRoster } from '../data/roster.js'
 import { useAdminAuth } from '../data/auth.js'
@@ -340,9 +340,18 @@ function Species() {
   const { isAdmin } = useAdminAuth()
   const [editingId, setEditingId] = useState(null)
   const [viewAnglerId, setViewAnglerId] = useState('')
+  const viewFilterRef = useRef(null)
   const isMobileRules = useIsMobileRules()
   const activeRoster = roster.filter((r) => r.active)
   const editing = editingId ? board.find((r) => r.id === editingId) : null
+  const viewingLabel = viewAnglerId
+    ? activeRoster.find((r) => r.id === viewAnglerId)?.name || 'All Participants'
+    : 'All Participants'
+
+  const selectViewAngler = (id) => {
+    setViewAnglerId(id)
+    if (viewFilterRef.current) viewFilterRef.current.open = false
+  }
 
   const displayBoard = viewAnglerId
     ? board.map((entry) => ({
@@ -367,31 +376,54 @@ function Species() {
           </p>
         </div>
         <div className="species-page__right">
-          <fieldset className="species-angler-picker species-filter">
-            <legend>Viewing</legend>
-            <label className="species-angler-picker__option">
-              <input
-                type="radio"
-                name="viewAngler"
-                value=""
-                checked={viewAnglerId === ''}
-                onChange={() => setViewAnglerId('')}
-              />
-              <span className="species-angler-picker__name">All Participants</span>
-            </label>
-            {activeRoster.map((r) => (
-              <label key={r.id} className="species-angler-picker__option">
+          <details className="species-filter-details" ref={viewFilterRef}>
+            <summary className="species-filter-summary">
+              <span>
+                Viewing: <strong>{viewingLabel}</strong>
+              </span>
+              <svg
+                className="species-rules__chevron"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 9l6 6 6-6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </summary>
+            <fieldset className="species-angler-picker">
+              <legend>Viewing</legend>
+              <label className="species-angler-picker__option">
                 <input
                   type="radio"
                   name="viewAngler"
-                  value={r.id}
-                  checked={viewAnglerId === r.id}
-                  onChange={() => setViewAnglerId(r.id)}
+                  value=""
+                  checked={viewAnglerId === ''}
+                  onChange={() => selectViewAngler('')}
                 />
-                <span className="species-angler-picker__name">{r.name}</span>
+                <span className="species-angler-picker__name">All Participants</span>
               </label>
-            ))}
-          </fieldset>
+              {activeRoster.map((r) => (
+                <label key={r.id} className="species-angler-picker__option">
+                  <input
+                    type="radio"
+                    name="viewAngler"
+                    value={r.id}
+                    checked={viewAnglerId === r.id}
+                    onChange={() => selectViewAngler(r.id)}
+                  />
+                  <span className="species-angler-picker__name">{r.name}</span>
+                </label>
+              ))}
+            </fieldset>
+          </details>
         </div>
       </div>
 
