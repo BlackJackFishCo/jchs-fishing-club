@@ -36,7 +36,8 @@ const TIER_FISH = {
 const SECTIONS = ['Home', 'Registration', 'Rules', 'Awards', 'Sponsorship']
 
 const CONTACT_EMAIL = 'Jstelmacki@gmail.com'
-const REGISTRATION_OPEN = true
+const REGISTRATION_OPEN_DATE = new Date('2027-06-01T00:00:00')
+const REGISTRATION_OPEN = new Date() >= REGISTRATION_OPEN_DATE
 
 const SPONSOR_TIERS = [
   {
@@ -311,7 +312,7 @@ function RegistrationSection() {
       </p>
 
       {!REGISTRATION_OPEN && (
-        <p className="registration__notice">Registration opens: August 1, 2027</p>
+        <p className="registration__notice">Registration opens: June 1, 2027</p>
       )}
 
       {anglers.map((angler, index) => (
