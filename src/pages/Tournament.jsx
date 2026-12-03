@@ -837,7 +837,7 @@ const EVENT_INFO = [
     location: 'Sailfish Brewery',
     locationUrl: 'https://sailfishbrewingco.com/',
   },
-  { label: 'Lines In', value: 'August 28, 2027' },
+  { label: 'Lines In', value: '6am, August 28, 2027' },
   { label: 'All Photos Submitted', value: '4pm, August 28, 2027' },
   {
     label: 'Awards & Raffles',
