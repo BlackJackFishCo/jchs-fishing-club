@@ -553,12 +553,12 @@ const RULES_SECTIONS = [
     items: [
       {
         text: 'Lines in, and the start of fishing shall begin at 6am on Saturday, ',
-        highlight: 'TBD',
+        highlight: 'August 28, 2027',
         after: '.',
       },
       {
         text: 'There is no lines out time, however all fish must be logged into the JCHS Inshore Slam Tournament Page no later than 4 p.m. on ',
-        highlight: 'TBD',
+        highlight: 'August 28, 2027',
         after: ' to count for tournament. ',
         link: { href: 'https://www.jchsfc.com/slam', label: 'www.jchsfc.com/slam' },
       },
@@ -586,7 +586,7 @@ const RULES_SECTIONS = [
       'The website is time stamped. Any catch logged after 4pm will not count, regardless of when the fish was actually caught.',
       {
         text: 'In the event of tournament website outage or other technical difficulties it is your teams responsibility to still log your catch on the tournament ruler by picture on your phone. All photos must be text to tournament Director by 4pm ',
-        highlight: 'TBD',
+        highlight: 'August 28, 2027',
         after: '. PH (561-859-7165)',
       },
     ],
@@ -828,19 +828,19 @@ function AwardsSection() {
 }
 
 const EVENT_INFO = [
-  { label: 'Registration Opens', value: 'TBD' },
-  { label: 'Registration Ends', value: 'TBD' },
+  { label: 'Registration Opens', value: 'June 1, 2027' },
+  { label: 'Registration Ends', value: 'August 6, 2027' },
   {
     label: 'Captains Meeting',
-    value: 'TBD',
+    value: 'August 27, 2027',
     location: 'Sailfish Brewery',
     locationUrl: 'https://sailfishbrewingco.com/',
   },
-  { label: 'Lines In', value: 'TBD' },
-  { label: 'All Photos Submitted', value: 'TBD' },
+  { label: 'Lines In', value: 'August 28, 2027' },
+  { label: 'All Photos Submitted', value: '4pm, August 28, 2027' },
   {
     label: 'Awards & Raffles',
-    value: 'TBD',
+    value: 'August 29, 2027',
     location: 'Sailfish Brewery',
     locationUrl: 'https://sailfishbrewingco.com/',
   },
