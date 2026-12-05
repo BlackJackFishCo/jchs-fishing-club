@@ -182,7 +182,11 @@ function Home() {
             aria-label="YETI website"
             className="home-sponsor-strip__logo"
           >
-            <img src={yetiLogo} alt="YETI logo" />
+            <img
+              className="home-sponsor-strip__logo--yeti"
+              src={yetiLogo}
+              alt="YETI logo"
+            />
           </a>
 
           <div className="home-sponsor-strip__logo">
