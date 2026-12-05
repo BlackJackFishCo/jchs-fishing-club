@@ -214,6 +214,19 @@ a.home-sponsor-strip__logo:hover {
   filter: invert(1);
 }
 
+/* Sized to match the visible width of the NLBN wordmark (its PNG has padding) */
+.home-sponsor-strip__logo img.home-sponsor-strip__logo--cfcw {
+  max-width: 110px;
+  max-height: 49px;
+}
+
+@media (min-width: 900px) {
+  .home-sponsor-strip__logo img.home-sponsor-strip__logo--cfcw {
+    max-width: 138px;
+    max-height: 61px;
+  }
+}
+
 .home-sponsor-strip__logo img.home-sponsor-strip__logo--yeti {
   max-width: 110px;
   max-height: 48px;
