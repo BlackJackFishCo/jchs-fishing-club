@@ -153,7 +153,11 @@ function Home() {
             aria-label="Captains for Clean Water website"
             className="home-sponsor-strip__logo"
           >
-            <img src={captainsForCleanWaterLogo} alt="Captains for Clean Water logo" />
+            <img
+              className="home-sponsor-strip__logo--cfcw"
+              src={captainsForCleanWaterLogo}
+              alt="Captains for Clean Water logo"
+            />
           </a>
 
           <a
