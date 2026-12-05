@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import TopoBackground from '../components/TopoBackground.jsx'
+import SponsorStrip, { SponsorWave } from '../components/SponsorStrip.jsx'
 import { addRegistration, MAX_ANGLERS, SHIRT_SIZES } from '../data/registration.js'
 import { useAdminAuth } from '../data/auth.js'
 import {
@@ -20,10 +21,6 @@ import inshoreSlamLogo from '../assets/inshore-slam-logo.png'
 import snookFish from '../assets/sponsor-tier-snook.png'
 import redfishFish from '../assets/sponsor-tier-redfish.png'
 import troutFish from '../assets/sponsor-tier-trout.png'
-import offTheGridLogo from '../assets/sponsor-off-the-grid.png'
-import dancoLogo from '../assets/sponsor-danco.png'
-import nlbnLogo from '../assets/sponsor-nlbn.png'
-import sailfishBrewingLogo from '../assets/sponsor-sailfish-brewing.png'
 import './Tournament.css'
 
 const TIER_FISH = {
@@ -874,56 +871,6 @@ function EventInfoRow() {
   )
 }
 
-function HeroLogos() {
-  return (
-    <div className="hero-logos">
-      <a
-        href="https://www.instagram.com/offthegridjohn/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="John Off The Grid on Instagram"
-      >
-        <img className="hero-logos__sponsor" src={offTheGridLogo} alt='John "Off The Grid" logo' />
-      </a>
-
-      <a
-        href="https://nlbn.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="NLBN - No Live Bait Needed website"
-      >
-        <img className="hero-logos__sponsor" src={nlbnLogo} alt="NLBN - No Live Bait Needed logo" />
-      </a>
-
-      <span className="hero__picture">
-        <img src={logo} alt="John Carroll High School Fishing Club crest" />
-      </span>
-
-      <a
-        href="https://www.dancopliers.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Danco Pliers website"
-      >
-        <img className="hero-logos__sponsor" src={dancoLogo} alt="Danco Pliers logo" />
-      </a>
-
-      <a
-        href="https://sailfishbrewingco.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Sailfish Brewing Company website"
-      >
-        <img
-          className="hero-logos__sponsor"
-          src={sailfishBrewingLogo}
-          alt="Sailfish Brewing Company logo"
-        />
-      </a>
-    </div>
-  )
-}
-
 function LogCatchModal({ teams, catchesByTeam, onClose }) {
   const [species, setSpecies] = useState('')
   const [teamId, setTeamId] = useState('')
@@ -1488,6 +1435,10 @@ function Tournament() {
     <div className="page tournament-page">
       <TopoBackground />
       <div className="tournament-page__content">
+        <span className="tournament-crest">
+          <img src={logo} alt="John Carroll High School Fishing Club crest" />
+        </span>
+
         <h1 className="section-title">John Carroll High School Inshore Slam</h1>
 
         <div className="tournament-tabs-row">
@@ -1517,7 +1468,6 @@ function Tournament() {
           <>
             <HomeSection />
             <EventInfoRow />
-            <HeroLogos />
           </>
         )}
 
@@ -1543,6 +1493,13 @@ function Tournament() {
           </section>
         )}
       </div>
+
+      {active === 'Home' && (
+        <div className="tournament-sponsors">
+          <SponsorWave className="tournament-sponsors__wave" />
+          <SponsorStrip />
+        </div>
+      )}
     </div>
   )
 }
