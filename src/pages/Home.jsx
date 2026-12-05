@@ -7,6 +7,8 @@ import captainsForCleanWaterLogo from '../assets/sponsor-captains-for-clean-wate
 import fwcLogo from '../assets/fwc-logo.png'
 import ccaStarLogo from '../assets/sponsor-cca-star.png'
 import doaLuresLogo from '../assets/sponsor-doa-lures.png'
+import yetiLogo from '../assets/sponsor-yeti.png'
+import blackPearlMetalLogo from '../assets/sponsor-black-pearl-metal.png'
 import waterwayCleanupLogo from '../assets/waterway-cleanup-december-logo.png'
 import heroBackgroundMobile from '../assets/mangrove-roots.jpg'
 import heroBackgroundDesktop from '../assets/home-hero-desktop.jpg'
@@ -172,6 +174,20 @@ function Home() {
           >
             <img src={doaLuresLogo} alt="D.O.A. Fishing Lures logo" />
           </a>
+
+          <a
+            href="https://www.yeti.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YETI website"
+            className="home-sponsor-strip__logo"
+          >
+            <img src={yetiLogo} alt="YETI logo" />
+          </a>
+
+          <div className="home-sponsor-strip__logo">
+            <img src={blackPearlMetalLogo} alt="Black Pearl Metal logo" />
+          </div>
         </div>
 
         <div className="home-quiet-links">
