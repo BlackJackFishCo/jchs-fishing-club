@@ -9,6 +9,7 @@ import ccaStarLogo from '../assets/sponsor-cca-star.png'
 import doaLuresLogo from '../assets/sponsor-doa-lures.png'
 import yetiLogo from '../assets/sponsor-yeti.png'
 import blackPearlMetalLogo from '../assets/sponsor-black-pearl-metal.png'
+import sailfishBrewingLogo from '../assets/sponsor-sailfish-brewing.png'
 import waterwayCleanupLogo from '../assets/waterway-cleanup-december-logo.png'
 import heroBackgroundMobile from '../assets/mangrove-roots.jpg'
 import heroBackgroundDesktop from '../assets/home-hero-desktop.jpg'
@@ -192,6 +193,16 @@ function Home() {
           <div className="home-sponsor-strip__logo">
             <img src={blackPearlMetalLogo} alt="Black Pearl Metal logo" />
           </div>
+
+          <a
+            href="https://sailfishbrewingco.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Sailfish Brewing Company website"
+            className="home-sponsor-strip__logo"
+          >
+            <img src={sailfishBrewingLogo} alt="Sailfish Brewing Company logo" />
+          </a>
         </div>
 
         <div className="home-quiet-links">
