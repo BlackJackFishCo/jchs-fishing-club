@@ -100,6 +100,15 @@ const SPONSOR_TIERS = [
       'Ability to Distribute Marketing Materials or Samples in Tournament Team Buckets',
     ],
   },
+  {
+    name: 'Raffle Prize',
+    price: 'Product',
+    perks: [
+      'Company Logo on Event Banner and Shirt',
+      'Company Logo on Tournament Website Home Page and JCHS Fishing Club Website',
+      'Ability to Distribute Marketing Materials or Samples in Tournament Team Buckets',
+    ],
+  },
 ]
 
 const EMPTY_ANGLER = {
