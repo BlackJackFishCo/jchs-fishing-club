@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '../assets/logo-hero.png'
+import ClubCrest from '../components/ClubCrest.jsx'
 import SponsorStrip, { SponsorWave } from '../components/SponsorStrip.jsx'
 import waterwayCleanupLogo from '../assets/waterway-cleanup-december-logo.png'
 import heroBackgroundMobile from '../assets/mangrove-roots.jpg'
@@ -17,9 +17,7 @@ function Home() {
         }}
       >
         <div className="home-hero-banner__content">
-          <Link to="/species" className="hero__picture" aria-label="View the Species Catch List">
-            <img src={logo} alt="John Carroll High School Fishing Club crest" />
-          </Link>
+          <ClubCrest to="/species" label="View the Species Catch List" />
 
           <div className="home-hero-banner__mission">
             <p className="eyebrow">Club Mission</p>

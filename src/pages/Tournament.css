@@ -891,16 +891,11 @@
   color: var(--color-gold);
 }
 
+/* Club crest sits on the topo background above the black panel; size and glow come from ClubCrest */
 .tournament-crest {
-  display: block;
-  width: min(200px, 45vw);
-  margin: 0 auto 1.25rem;
-  filter: drop-shadow(0 0 30px rgba(27, 58, 138, 0.55));
-}
-
-.tournament-crest img {
-  width: 100%;
-  display: block;
+  position: relative;
+  z-index: 1;
+  margin: 0 auto 1.5rem;
 }
 
 /* Full-width white wave + shared sponsor strip, same as the club home page */

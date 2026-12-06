@@ -65,18 +65,6 @@
   }
 }
 
-.hero__picture {
-  width: min(120px, 22vw);
-  transition: filter 0.2s ease;
-  filter: drop-shadow(0 0 18px rgba(27, 58, 138, 0.6));
-}
-
-@media (min-width: 781px) {
-  .hero__picture {
-    width: min(170px, 16vw);
-  }
-}
-
 .home-hero-banner__content {
   position: relative;
   z-index: 1;
@@ -148,16 +136,6 @@
   font-size: 1.1rem;
   text-align: center;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
-
-.hero__picture:hover {
-  transform: scale(1.02);
-  filter: drop-shadow(0 0 40px rgba(245, 197, 24, 0.35));
-}
-
-.hero__picture img {
-  width: 100%;
-  display: block;
 }
 
 .tile {
@@ -283,10 +261,6 @@
 
   .home-hero-banner__content {
     padding: 2rem 1.25rem 3.5rem;
-  }
-
-  .hero__picture {
-    width: min(90px, 24vw);
   }
 
   .home__area-inshore {
