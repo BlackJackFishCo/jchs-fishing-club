@@ -143,7 +143,11 @@ export function SponsorLogos() {
         aria-label="Sailfish Brewing Company website"
         className="home-sponsor-strip__logo"
       >
-        <img src={sailfishBrewingLogo} alt="Sailfish Brewing Company logo" />
+        <img
+          src={sailfishBrewingLogo}
+          alt="Sailfish Brewing Company logo"
+          className="home-sponsor-strip__logo--sailfish"
+        />
       </a>
     </div>
   )

@@ -100,3 +100,8 @@ a.home-sponsor-strip__logo:hover {
     max-height: 96px;
   }
 }
+
+/* Navy logo on white: the navy outline filter would blur its thin lettering */
+.home-sponsor-strip__logo img.home-sponsor-strip__logo--sailfish {
+  filter: none;
+}
