@@ -16,7 +16,6 @@ import {
   topCatch,
   ANGLER_FLAGS,
 } from '../data/tournamentLeaderboard.js'
-import logo from '../assets/logo.png'
 import inshoreSlamLogo from '../assets/inshore-slam-logo.png'
 import ClubCrest from '../components/ClubCrest.jsx'
 import snookFish from '../assets/sponsor-tier-snook.png'
@@ -25,7 +24,7 @@ import troutFish from '../assets/sponsor-tier-trout.png'
 import './Tournament.css'
 
 const TIER_FISH = {
-  Title: logo,
+  Title: inshoreSlamLogo,
   Snook: snookFish,
   Redfish: redfishFish,
   Trout: troutFish,
@@ -483,7 +482,7 @@ function SponsorshipSection() {
                 <img
                   className={`sponsor-card__fish sponsor-card__fish--${tier.name.toLowerCase()}`}
                   src={TIER_FISH[tier.name]}
-                  alt={tier.name === 'Title' ? 'JCHS Fishing Club crest' : `${tier.name} illustration`}
+                  alt={tier.name === 'Title' ? 'Inshore Slam logo' : `${tier.name} illustration`}
                 />
               )}
               <div className="sponsor-card__body">
