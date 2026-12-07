@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import TopoBackground from '../components/TopoBackground.jsx'
 import SponsorStrip, { SponsorWave } from '../components/SponsorStrip.jsx'
 import { addRegistration, MAX_ANGLERS, SHIRT_SIZES } from '../data/registration.js'
@@ -1432,7 +1433,10 @@ function LiveLeaderboardSection() {
 }
 
 function Tournament() {
-  const [active, setActive] = useState(SECTIONS[0])
+  const [searchParams] = useSearchParams()
+  const [active, setActive] = useState(() =>
+    searchParams.get('tab') === 'catch' ? 'Inshore Slam Live Leaderboard' : SECTIONS[0],
+  )
 
   return (
     <div className="page tournament-page">
