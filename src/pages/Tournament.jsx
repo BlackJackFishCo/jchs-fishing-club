@@ -1460,13 +1460,15 @@ function Tournament() {
             ))}
           </div>
 
-          <button
-            type="button"
-            className="btn btn-solid tournament-live-leaderboard"
-            onClick={() => setActive('Inshore Slam Live Leaderboard')}
-          >
-            Inshore Slam Log a Catch & Live Leaderboard
-          </button>
+          {active !== 'Inshore Slam Live Leaderboard' && (
+            <button
+              type="button"
+              className="btn btn-solid tournament-live-leaderboard"
+              onClick={() => setActive('Inshore Slam Live Leaderboard')}
+            >
+              Inshore Slam Log a Catch & Live Leaderboard
+            </button>
+          )}
         </div>
 
         {active === 'Home' && (
