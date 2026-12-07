@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import TopoBackground from '../components/TopoBackground.jsx'
+import SponsorStrip, { SponsorWave } from '../components/SponsorStrip.jsx'
 import { addRegistration, MAX_ANGLERS, SHIRT_SIZES } from '../data/registration.js'
 import { useAdminAuth } from '../data/auth.js'
 import {
@@ -17,13 +18,10 @@ import {
 } from '../data/tournamentLeaderboard.js'
 import logo from '../assets/logo.png'
 import inshoreSlamLogo from '../assets/inshore-slam-logo.png'
+import ClubCrest from '../components/ClubCrest.jsx'
 import snookFish from '../assets/sponsor-tier-snook.png'
 import redfishFish from '../assets/sponsor-tier-redfish.png'
 import troutFish from '../assets/sponsor-tier-trout.png'
-import offTheGridLogo from '../assets/sponsor-off-the-grid.png'
-import dancoLogo from '../assets/sponsor-danco.png'
-import nlbnLogo from '../assets/sponsor-nlbn.png'
-import sailfishBrewingLogo from '../assets/sponsor-sailfish-brewing.png'
 import './Tournament.css'
 
 const TIER_FISH = {
@@ -103,6 +101,15 @@ const SPONSOR_TIERS = [
       'Ability to Distribute Marketing Materials or Samples in Tournament Team Buckets',
     ],
   },
+  {
+    name: 'Raffle Prize',
+    price: 'Product',
+    perks: [
+      'Company Logo on Event Banner and Shirt',
+      'Company Logo on Tournament Website Home Page and JCHS Fishing Club Website',
+      'Ability to Distribute Marketing Materials or Samples in Tournament Team Buckets',
+    ],
+  },
 ]
 
 const EMPTY_ANGLER = {
@@ -126,7 +133,7 @@ const WAIVER_SECTIONS = [
   {
     heading: 'Release and Waiver',
     body: [
-      'For consideration of participation in the John Carroll High School (JCHS) Inshore Slam Fishing Tournament to be held on October 9, 2027 (the "Fishing Tournament"), by checking the box on registration, I, on behalf of myself and every Boat Participant (defined below), waive and release John Carroll High School, its chapters, directors, officers, administrators, representatives and executors, past and present employees, volunteers, agents, supervisors, participants, all city and state governments, assigns, all sponsors, their representatives and successors (collectively, the "Releasees"), from any and all claims, liabilities, or causes of action arising out of an injury to me or anyone participating on my boat, and from any and all claims, liabilities, or causes of action arising from my or their participation in or attendance at this event.',
+      'For consideration of participation in the John Carroll High School (JCHS) Inshore Slam Fishing Tournament to be held on August 28, 2027 (the "Fishing Tournament"), by checking the box on registration, I, on behalf of myself and every Boat Participant (defined below), waive and release John Carroll High School, its chapters, directors, officers, administrators, representatives and executors, past and present employees, volunteers, agents, supervisors, participants, all city and state governments, assigns, all sponsors, their representatives and successors (collectively, the "Releasees"), from any and all claims, liabilities, or causes of action arising out of an injury to me or anyone participating on my boat, and from any and all claims, liabilities, or causes of action arising from my or their participation in or attendance at this event.',
     ],
   },
   {
@@ -464,42 +471,36 @@ function RegistrationSection() {
 function SponsorshipSection() {
   return (
     <div className="sponsorship">
-      <p className="sponsorship__intro">
-        All participants will receive a team bucket, including an event shirt and other goodies.
-        We
-        have many different sponsorship opportunities and can customize to fit your budget. For
-        inquiries and to register for the event, please contact{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-      </p>
-
       <div className="sponsor-grid">
         {SPONSOR_TIERS.map((tier) => (
           <div key={tier.name} className="sponsor-card card">
-            {TIER_FISH[tier.name] && (
-              <img
-                className={`sponsor-card__fish sponsor-card__fish--${tier.name.toLowerCase()}`}
-                src={TIER_FISH[tier.name]}
-                alt={tier.name === 'Title' ? 'JCHS Fishing Club crest' : `${tier.name} illustration`}
-              />
-            )}
-            <div className="sponsor-card__body">
-              <div className="sponsor-card__head">
-                <h3>{tier.name} Sponsor</h3>
-                <span className="sponsor-card__price">{tier.price}</span>
+            <div className="sponsor-card__head">
+              <h3>{tier.name} Sponsor</h3>
+              <span className="sponsor-card__price">{tier.price}</span>
+            </div>
+            <div className="sponsor-card__main">
+              {TIER_FISH[tier.name] && (
+                <img
+                  className={`sponsor-card__fish sponsor-card__fish--${tier.name.toLowerCase()}`}
+                  src={TIER_FISH[tier.name]}
+                  alt={tier.name === 'Title' ? 'JCHS Fishing Club crest' : `${tier.name} illustration`}
+                />
+              )}
+              <div className="sponsor-card__body">
+                <ul className="sponsor-card__perks">
+                  {tier.perks.map((perk) => (
+                    <li key={perk}>{perk}</li>
+                  ))}
+                </ul>
+                <a
+                  className="sponsor-card__cta"
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                    `John Carroll High School Inshore Slam Sponsorship — ${tier.name}`,
+                  )}`}
+                >
+                  Drop us a line
+                </a>
               </div>
-              <ul className="sponsor-card__perks">
-                {tier.perks.map((perk) => (
-                  <li key={perk}>{perk}</li>
-                ))}
-              </ul>
-              <a
-                className="sponsor-card__cta"
-                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                  `John Carroll High School Inshore Slam Sponsorship — ${tier.name}`,
-                )}`}
-              >
-                Drop us a line
-              </a>
             </div>
           </div>
         ))}
@@ -870,56 +871,6 @@ function EventInfoRow() {
           )}
         </div>
       ))}
-    </div>
-  )
-}
-
-function HeroLogos() {
-  return (
-    <div className="hero-logos">
-      <a
-        href="https://www.instagram.com/offthegridjohn/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="John Off The Grid on Instagram"
-      >
-        <img className="hero-logos__sponsor" src={offTheGridLogo} alt='John "Off The Grid" logo' />
-      </a>
-
-      <a
-        href="https://nlbn.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="NLBN - No Live Bait Needed website"
-      >
-        <img className="hero-logos__sponsor" src={nlbnLogo} alt="NLBN - No Live Bait Needed logo" />
-      </a>
-
-      <span className="hero__picture">
-        <img src={logo} alt="John Carroll High School Fishing Club crest" />
-      </span>
-
-      <a
-        href="https://www.dancopliers.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Danco Pliers website"
-      >
-        <img className="hero-logos__sponsor" src={dancoLogo} alt="Danco Pliers logo" />
-      </a>
-
-      <a
-        href="https://sailfishbrewingco.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Sailfish Brewing Company website"
-      >
-        <img
-          className="hero-logos__sponsor"
-          src={sailfishBrewingLogo}
-          alt="Sailfish Brewing Company logo"
-        />
-      </a>
     </div>
   )
 }
@@ -1487,7 +1438,9 @@ function Tournament() {
   return (
     <div className="page tournament-page">
       <TopoBackground />
+      <ClubCrest to="/" label="Back to the JCHS Fishing Club home page" className="tournament-crest" />
       <div className="tournament-page__content">
+
         <h1 className="section-title">John Carroll High School Inshore Slam</h1>
 
         <div className="tournament-tabs-row">
@@ -1517,7 +1470,6 @@ function Tournament() {
           <>
             <HomeSection />
             <EventInfoRow />
-            <HeroLogos />
           </>
         )}
 
@@ -1543,6 +1495,13 @@ function Tournament() {
           </section>
         )}
       </div>
+
+      {active === 'Home' && (
+        <div className="tournament-sponsors">
+          <SponsorWave className="tournament-sponsors__wave" />
+          <SponsorStrip />
+        </div>
+      )}
     </div>
   )
 }

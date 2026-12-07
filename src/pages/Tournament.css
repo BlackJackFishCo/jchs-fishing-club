@@ -891,59 +891,28 @@
   color: var(--color-gold);
 }
 
-.hero-logos {
+/* Club crest sits on the topo background above the black panel; size and glow come from ClubCrest */
+.tournament-crest {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto 1.5rem;
+}
+
+/* Full-width white wave + shared sponsor strip, same as the club home page */
+.tournament-sponsors {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  margin-top: 2.5rem;
+}
+
+.tournament-sponsors__wave {
+  display: block;
   width: 100%;
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.5rem, 3vw, 2rem);
-  margin-top: 2rem;
-}
-
-.hero-logos > a,
-.hero-logos > .hero__picture {
-  display: block;
-  flex-shrink: 1;
-  min-width: 0;
-}
-
-.hero-logos > a {
-  width: min(120px, 18vw);
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-logos__sponsor {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.hero-logos > .hero__picture {
-  width: min(270px, 40vw);
-  filter: drop-shadow(0 0 30px rgba(27, 58, 138, 0.55));
-}
-
-.hero-logos > .hero__picture img {
-  width: 100%;
-  display: block;
-}
-
-@media (max-width: 780px) {
-  .hero-logos > a {
-    width: min(100px, 22vw);
-    height: 52px;
-  }
-
-  .hero-logos > .hero__picture {
-    width: min(225px, 46vw);
-  }
+  height: 90px;
+  margin-bottom: -1px;
 }
 
 .tournament-tbd {
@@ -995,9 +964,15 @@
 .sponsor-card {
   padding: 1.5rem;
   display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: linear-gradient(180deg, var(--color-royal-dim), var(--color-black-soft));
+}
+
+.sponsor-card__main {
+  display: flex;
   align-items: center;
   gap: 1.5rem;
-  background: linear-gradient(180deg, var(--color-royal-dim), var(--color-black-soft));
 }
 
 .sponsor-card__fish {
@@ -1030,7 +1005,7 @@
 }
 
 @media (max-width: 720px) {
-  .sponsor-card {
+  .sponsor-card__main {
     flex-direction: column;
   }
 

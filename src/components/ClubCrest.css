@@ -1,0 +1,28 @@
+.club-crest {
+  display: block;
+  width: min(120px, 22vw);
+  transition: filter 0.2s ease;
+  filter: drop-shadow(0 0 18px rgba(27, 58, 138, 0.6));
+}
+
+@media (min-width: 781px) {
+  .club-crest {
+    width: min(170px, 16vw);
+  }
+}
+
+@media (max-width: 780px) {
+  .club-crest {
+    width: min(90px, 24vw);
+  }
+}
+
+.club-crest:hover {
+  transform: scale(1.02);
+  filter: drop-shadow(0 0 40px rgba(245, 197, 24, 0.35));
+}
+
+.club-crest img {
+  width: 100%;
+  display: block;
+}
