@@ -471,42 +471,36 @@ function RegistrationSection() {
 function SponsorshipSection() {
   return (
     <div className="sponsorship">
-      <p className="sponsorship__intro">
-        All participants will receive a team bucket, including an event shirt and other goodies.
-        We
-        have many different sponsorship opportunities and can customize to fit your budget. For
-        inquiries and to register for the event, please contact{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-      </p>
-
       <div className="sponsor-grid">
         {SPONSOR_TIERS.map((tier) => (
           <div key={tier.name} className="sponsor-card card">
-            {TIER_FISH[tier.name] && (
-              <img
-                className={`sponsor-card__fish sponsor-card__fish--${tier.name.toLowerCase()}`}
-                src={TIER_FISH[tier.name]}
-                alt={tier.name === 'Title' ? 'JCHS Fishing Club crest' : `${tier.name} illustration`}
-              />
-            )}
-            <div className="sponsor-card__body">
-              <div className="sponsor-card__head">
-                <h3>{tier.name} Sponsor</h3>
-                <span className="sponsor-card__price">{tier.price}</span>
+            <div className="sponsor-card__head">
+              <h3>{tier.name} Sponsor</h3>
+              <span className="sponsor-card__price">{tier.price}</span>
+            </div>
+            <div className="sponsor-card__main">
+              {TIER_FISH[tier.name] && (
+                <img
+                  className={`sponsor-card__fish sponsor-card__fish--${tier.name.toLowerCase()}`}
+                  src={TIER_FISH[tier.name]}
+                  alt={tier.name === 'Title' ? 'JCHS Fishing Club crest' : `${tier.name} illustration`}
+                />
+              )}
+              <div className="sponsor-card__body">
+                <ul className="sponsor-card__perks">
+                  {tier.perks.map((perk) => (
+                    <li key={perk}>{perk}</li>
+                  ))}
+                </ul>
+                <a
+                  className="sponsor-card__cta"
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                    `John Carroll High School Inshore Slam Sponsorship — ${tier.name}`,
+                  )}`}
+                >
+                  Drop us a line
+                </a>
               </div>
-              <ul className="sponsor-card__perks">
-                {tier.perks.map((perk) => (
-                  <li key={perk}>{perk}</li>
-                ))}
-              </ul>
-              <a
-                className="sponsor-card__cta"
-                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                  `John Carroll High School Inshore Slam Sponsorship — ${tier.name}`,
-                )}`}
-              >
-                Drop us a line
-              </a>
             </div>
           </div>
         ))}

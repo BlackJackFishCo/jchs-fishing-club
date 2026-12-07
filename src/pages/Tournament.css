@@ -964,9 +964,15 @@
 .sponsor-card {
   padding: 1.5rem;
   display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: linear-gradient(180deg, var(--color-royal-dim), var(--color-black-soft));
+}
+
+.sponsor-card__main {
+  display: flex;
   align-items: center;
   gap: 1.5rem;
-  background: linear-gradient(180deg, var(--color-royal-dim), var(--color-black-soft));
 }
 
 .sponsor-card__fish {
@@ -999,7 +1005,7 @@
 }
 
 @media (max-width: 720px) {
-  .sponsor-card {
+  .sponsor-card__main {
     flex-direction: column;
   }
 
