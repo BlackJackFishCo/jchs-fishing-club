@@ -1438,7 +1438,7 @@ function Tournament() {
   return (
     <div className="page tournament-page">
       <TopoBackground />
-      <ClubCrest className="tournament-crest" />
+      <ClubCrest to="/" label="Back to the JCHS Fishing Club home page" className="tournament-crest" />
       <div className="tournament-page__content">
 
         <h1 className="section-title">John Carroll High School Inshore Slam</h1>
