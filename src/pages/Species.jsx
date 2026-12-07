@@ -38,13 +38,21 @@ function useIsMobileRules() {
 const CHALLENGE_RULES = [
   'All submitted fish must have been caught by a student angler enrolled in the fishing club.',
   'All fish submitted must be clearly identifiable to be an approved catch.',
-  'The club member must be clearly visible in the photo with the fish.',
+  { text: 'The club member must be clearly visible in the photo with the fish.', bold: true },
   'After documenting the catch all fish submitted must be immediately released alive in the same water system where they were caught.',
   'Length and width measurements are not required.',
-  'All submitted fish must be caught during the school year. Fish caught before the start of the Club September 24, 2026 will not be accepted.',
+  {
+    text: 'All submitted fish must be caught during the school year. Fish caught before the start of the Club September 24, 2026 will not be accepted.',
+    bold: true,
+  },
   'Fish must be caught in Florida state waters, in federal waters extending directly outward of Florida state line boundaries or landed in Florida.',
   'Any club who submits fish caught by a student not enrolled in the club, uses photos from the internet or generative AI platforms to submit catches as their own will be disqualified.',
 ]
+
+function ChallengeRuleItem({ rule }) {
+  if (typeof rule === 'string') return rule
+  return <strong>{rule.text}</strong>
+}
 
 function CatchModal({ entry, isAdmin, roster, onClose }) {
   const [anglerId, setAnglerId] = useState('')
@@ -474,7 +482,9 @@ function Species() {
                 </summary>
                 <ul>
                   {CHALLENGE_RULES.map((rule) => (
-                    <li key={rule}>{rule}</li>
+                    <li key={rule.text || rule}>
+                      <ChallengeRuleItem rule={rule} />
+                    </li>
                   ))}
                 </ul>
               </details>
@@ -483,7 +493,9 @@ function Species() {
                 <h2>FWC - Fishing Challenge Rules</h2>
                 <ul>
                   {CHALLENGE_RULES.map((rule) => (
-                    <li key={rule}>{rule}</li>
+                    <li key={rule.text || rule}>
+                      <ChallengeRuleItem rule={rule} />
+                    </li>
                   ))}
                 </ul>
               </>
