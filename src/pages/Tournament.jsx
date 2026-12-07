@@ -1460,7 +1460,7 @@ function Tournament() {
             ))}
           </div>
 
-          {active !== 'Inshore Slam Live Leaderboard' && (
+          {active === 'Home' && (
             <button
               type="button"
               className="btn btn-solid tournament-live-leaderboard"
