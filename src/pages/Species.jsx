@@ -39,7 +39,7 @@ const CHALLENGE_RULES = [
   'All submitted fish must have been caught by a student angler enrolled in the fishing club.',
   'All fish submitted must be clearly identifiable to be an approved catch.',
   { text: 'The club member must be clearly visible in the photo with the fish.', bold: true },
-  'After documenting the catch all fish submitted must be immediately released alive in the same water system where they were caught.',
+  'After documenting the catch all fish submitted must be immediately released alive in the same water system where they were caught unless legally harvesting to eat.',
   'Length and width measurements are not required.',
   {
     text: 'All submitted fish must be caught during the school year. Fish caught before the start of the Club September 24, 2026 will not be accepted.',
