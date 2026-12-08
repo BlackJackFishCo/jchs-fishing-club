@@ -46,7 +46,7 @@ const CHALLENGE_RULES = [
     bold: true,
   },
   'Fish must be caught in Florida state waters, in federal waters extending directly outward of Florida state line boundaries or landed in Florida.',
-  'Any club who submits fish caught by a student not enrolled in the club, uses photos from the internet or generative AI platforms to submit catches as their own will be disqualified.',
+  'Any club member who submits fish caught by a student not enrolled in the club, uses photos from the internet or generative AI platforms to submit catches as their own will be disqualified.',
   { text: 'Fish pictures will be disqualified if rules are not followed.' },
 ]
 
