@@ -52,7 +52,7 @@ const CHALLENGE_RULES = [
 
 function ChallengeRuleItem({ rule }) {
   if (typeof rule === 'string') return rule
-  return <strong>{rule.text}</strong>
+  return <strong className="species-rules__highlight">{rule.text}</strong>
 }
 
 function CatchModal({ entry, isAdmin, roster, onClose }) {

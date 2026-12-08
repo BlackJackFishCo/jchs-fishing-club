@@ -207,6 +207,10 @@
   gap: 0.5rem;
 }
 
+.species-rules__highlight {
+  color: var(--color-gold);
+}
+
 .species-rules li::marker {
   color: var(--color-gold);
 }
