@@ -47,12 +47,13 @@ const CHALLENGE_RULES = [
   },
   'Fish must be caught in Florida state waters, in federal waters extending directly outward of Florida state line boundaries or landed in Florida.',
   'Any club who submits fish caught by a student not enrolled in the club, uses photos from the internet or generative AI platforms to submit catches as their own will be disqualified.',
-  'Fish pictures will be disqualified if rules are not followed.',
+  { text: 'Fish pictures will be disqualified if rules are not followed.' },
 ]
 
 function ChallengeRuleItem({ rule }) {
   if (typeof rule === 'string') return rule
-  return <strong className="species-rules__highlight">{rule.text}</strong>
+  const text = rule.bold ? <strong>{rule.text}</strong> : rule.text
+  return <span className="species-rules__highlight">{text}</span>
 }
 
 function CatchModal({ entry, isAdmin, roster, onClose }) {
