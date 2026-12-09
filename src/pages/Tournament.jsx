@@ -19,6 +19,7 @@ import {
 } from '../data/tournamentLeaderboard.js'
 import inshoreSlamLogo from '../assets/inshore-slam-logo.png'
 import ClubCrest from '../components/ClubCrest.jsx'
+import SocialLinks from '../components/SocialLinks.jsx'
 import snookFish from '../assets/sponsor-tier-snook.png'
 import redfishFish from '../assets/sponsor-tier-redfish.png'
 import troutFish from '../assets/sponsor-tier-trout.png'
@@ -1444,7 +1445,10 @@ function Tournament() {
       <ClubCrest to="/" label="Back to the JCHS Fishing Club home page" className="tournament-crest" />
       <div className="tournament-page__content">
 
-        <h1 className="section-title">John Carroll High School Inshore Slam</h1>
+        <div className="tournament-title-row">
+          <h1 className="section-title">John Carroll High School Inshore Slam</h1>
+          <SocialLinks />
+        </div>
 
         <div className="tournament-tabs-row">
           <div className="tournament-tabs">
