@@ -1316,3 +1316,8 @@ a.social-links__link:focus-visible {
     white-space: nowrap;
   }
 }
+
+.tournament-rules__bold {
+  font-weight: 700;
+  color: #fff;
+}
