@@ -584,6 +584,7 @@ const RULES_SECTIONS = [
   {
     title: 'Fish Photos',
     items: [
+      { text: 'Fish pictures will be disqualified if rules are not followed.', bold: true },
       'No slot size is required for photo submission.',
       "Purposely logging a fish under another boat's/team's name is prohibited and will result in your team's automatic disqualification.",
       'Any photo that is altered or AI-assisted in any way will result in your team being disqualified.',
@@ -618,6 +619,7 @@ const RULES_SECTIONS = [
 
 function RuleItem({ item }) {
   if (typeof item === 'string') return item
+  if (item.bold) return <strong className="tournament-rules__bold">{item.text}</strong>
   return (
     <>
       {item.text}
