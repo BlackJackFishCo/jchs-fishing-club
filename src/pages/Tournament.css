@@ -97,14 +97,18 @@
   margin: 0 0 0.5rem;
 }
 
-.tournament-title-row {
-  display: flex;
+.tournament-home__sign-off {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  flex-wrap: wrap;
-  column-gap: 1.25rem;
+  margin-top: 1rem;
 }
 
-.tournament-title-row .social-links {
+.tournament-home__social {
+  grid-column: 2;
+}
+
+.social-links {
   margin-left: auto;
 }
 
@@ -1298,4 +1302,17 @@ a.social-links__link:focus-visible {
   font-size: 1.3rem;
   color: var(--color-gold);
   margin: 0;
+}
+
+@media (max-width: 700px) {
+  .tournament-home__sign-off {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .tournament-home__sign-off .tournament-home__proceeds {
+    white-space: nowrap;
+  }
 }
