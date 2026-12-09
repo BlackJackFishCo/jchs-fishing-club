@@ -545,7 +545,7 @@ const RULES_INTRO = [
 ]
 
 const RULES_EQUIPMENT = [
-  'Smartphone',
+  'Smartphone (metadata enabled) for time stamping photos',
   'A tournament-issued ruler at the captains meeting',
 ]
 
