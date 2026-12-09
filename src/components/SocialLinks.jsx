@@ -1,6 +1,27 @@
-// Club social media pages. Update these URLs if the club's pages change.
-export const CLUB_FACEBOOK_URL = 'https://www.facebook.com/'
-export const CLUB_INSTAGRAM_URL = 'https://www.instagram.com/'
+// Club social media pages. Leave a URL empty ('') to show its icon without a link.
+export const CLUB_FACEBOOK_URL = ''
+export const CLUB_INSTAGRAM_URL = ''
+
+function SocialLink({ href, label, children }) {
+  if (!href) {
+    return (
+      <span className="social-links__link social-links__link--pending" role="img" aria-label={label}>
+        {children}
+      </span>
+    )
+  }
+  return (
+    <a
+      className="social-links__link"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+    >
+      {children}
+    </a>
+  )
+}
 
 function FacebookIcon() {
   return (
@@ -37,24 +58,12 @@ function InstagramIcon() {
 export default function SocialLinks({ className = '' }) {
   return (
     <div className={`social-links ${className}`.trim()}>
-      <a
-        className="social-links__link"
-        href={CLUB_FACEBOOK_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="JCHS Fishing Club on Facebook"
-      >
+      <SocialLink href={CLUB_FACEBOOK_URL} label="JCHS Fishing Club on Facebook">
         <FacebookIcon />
-      </a>
-      <a
-        className="social-links__link"
-        href={CLUB_INSTAGRAM_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="JCHS Fishing Club on Instagram"
-      >
+      </SocialLink>
+      <SocialLink href={CLUB_INSTAGRAM_URL} label="JCHS Fishing Club on Instagram">
         <InstagramIcon />
-      </a>
+      </SocialLink>
     </div>
   )
 }

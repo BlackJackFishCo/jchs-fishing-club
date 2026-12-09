@@ -123,8 +123,8 @@
   height: 100%;
 }
 
-.social-links__link:hover,
-.social-links__link:focus-visible {
+a.social-links__link:hover,
+a.social-links__link:focus-visible {
   transform: scale(1.12);
   filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
 }
