@@ -977,7 +977,8 @@
 
 .sponsor-card__fish {
   flex-shrink: 0;
-  width: 220px;
+  width: 275px;
+  max-width: 45%;
   height: auto;
   order: 2;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
@@ -989,11 +990,11 @@
 }
 
 .sponsor-card__fish--redfish {
-  width: 280px;
+  width: 350px;
 }
 
 .sponsor-card__fish--snook {
-  width: 340px;
+  width: 425px;
 }
 
 .sponsor-card__body {
@@ -1011,6 +1012,7 @@
 
   .sponsor-card__fish {
     width: 160px;
+    max-width: none;
     order: 0;
   }
 
