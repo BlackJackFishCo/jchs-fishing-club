@@ -532,9 +532,12 @@ function HomeSection() {
             Grab your rods, load the boat, and see if you&apos;ve got what it takes to take home
             the title this year.
           </p>
-          <p className="tournament-home__proceeds">Let&apos;s go fishing!</p>
         </div>
         <img className="tournament-home__logo" src={inshoreSlamLogo} alt="Inshore Slam logo" />
+      </div>
+      <div className="tournament-home__sign-off">
+        <p className="tournament-home__proceeds">Let&apos;s go fishing!</p>
+        <SocialLinks className="tournament-home__social" />
       </div>
     </section>
   )
@@ -1445,10 +1448,7 @@ function Tournament() {
       <ClubCrest to="/" label="Back to the JCHS Fishing Club home page" className="tournament-crest" />
       <div className="tournament-page__content">
 
-        <div className="tournament-title-row">
-          <h1 className="section-title">John Carroll High School Inshore Slam</h1>
-          <SocialLinks />
-        </div>
+        <h1 className="section-title">John Carroll High School Inshore Slam</h1>
 
         <div className="tournament-tabs-row">
           <div className="tournament-tabs">
