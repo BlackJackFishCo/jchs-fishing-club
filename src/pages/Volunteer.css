@@ -47,6 +47,36 @@
   background: linear-gradient(180deg, var(--color-royal-dim), var(--color-black-soft));
 }
 
+.volunteer-card--wide {
+  grid-column: 1 / -1;
+}
+
+.volunteer-card__wide-photo {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.volunteer-card__wide-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 20%, var(--color-royal-light), var(--color-royal-dim));
+  border: 1px dashed rgba(245, 197, 24, 0.35);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 620px) {
+  .volunteer-card__wide-photo {
+    aspect-ratio: 4 / 3;
+  }
+}
+
 .volunteer-card__sponsors {
   display: flex;
   align-items: center;

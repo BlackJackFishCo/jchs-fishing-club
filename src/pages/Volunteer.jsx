@@ -67,6 +67,29 @@ const projects = [
   },
 ]
 
+// Full-width photo card shown between the first and second row of event cards.
+// To add the real photo: import it above and set `photo` here.
+const featuredPhoto = {
+  title: 'Club Volunteers in Action',
+  photo: null,
+  photoAlt: 'JCHS Fishing Club members volunteering',
+}
+
+function FeaturedPhotoCard({ title, photo, photoAlt }) {
+  return (
+    <article className="volunteer-card card volunteer-card--wide">
+      <h3>{title}</h3>
+      {photo ? (
+        <img className="volunteer-card__wide-photo" src={photo} alt={photoAlt} />
+      ) : (
+        <div className="volunteer-card__wide-photo volunteer-card__wide-placeholder">
+          <span>Photo coming soon</span>
+        </div>
+      )}
+    </article>
+  )
+}
+
 function TrashPhotoThumb({ entries }) {
   const [activeIndex, setActiveIndex] = useState(0)
 
@@ -296,7 +319,8 @@ function Volunteer() {
       </div>
 
       <div className="volunteer-grid">
-        {projects.map((p) => (
+        {projects.map((p, i) => [
+          i === 2 && <FeaturedPhotoCard key="featured-photo" {...featuredPhoto} />,
           <article
             key={p.title}
             className={`volunteer-card card${p.trashLog ? ' volunteer-card--clickable' : ''}`}
@@ -400,8 +424,8 @@ function Volunteer() {
                 )}
               </div>
             )}
-          </article>
-        ))}
+          </article>,
+        ])}
       </div>
 
       <section className="card volunteer-cta">
