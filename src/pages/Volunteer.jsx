@@ -4,6 +4,7 @@ import mangLogo from '../assets/sponsor-mang.png'
 import seaSafeLogo from '../assets/sponsor-project-seasafe.png'
 import waterwayCleanupFlyer from '../assets/waterway-cleanup-flyer.jpg'
 import waterwayCleanupPhoto from '../assets/waterway-cleanup-photo.jpg'
+import beachCleanupPhoto from '../assets/beach-cleanup-2026.jpg'
 import kidsFishingClinicPhoto from '../assets/kids-fishing-clinic-2026.jpg'
 import { useRoster } from '../data/roster.js'
 import { useAdminAuth } from '../data/auth.js'
@@ -25,16 +26,11 @@ const projects = [
     photoAlt: 'Kids Fishing Clinic 2026 collage of club members fishing with local kids',
   },
   {
-    title: 'Virtual Waterway Clean-up',
-    status: 'December 2026',
-    location: 'Florida',
-    description:
-      'For the Month of December we will have a Virtual Waterway Clean-up. You can go by yourself or with friends to clean up our waterways. Please look at the tips in the PDF File. When finished log one picture of trash collected just like a caught fish here.',
-    hours: '1 Service Hour',
-    trashLog: true,
-    flyer: '/jchsfc-waterway-cleanup-flyer.pdf',
-    flyerImage: waterwayCleanupFlyer,
-    flyerAlt: 'Virtual Meetup Waterway Cleanup instructions flyer',
+    title: 'Beach Clean-Up',
+    status: 'December 12, 2026',
+    hours: '2 Service Hours',
+    photo: beachCleanupPhoto,
+    photoAlt: 'Beach Clean-Up 2026 collage of club members collecting trash on the beach',
   },
   {
     // Full-width card between the first and second row.
