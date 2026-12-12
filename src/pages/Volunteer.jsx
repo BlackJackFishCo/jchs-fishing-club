@@ -28,6 +28,7 @@ const projects = [
   {
     title: 'Beach Clean-Up',
     status: 'December 12, 2026',
+    location: 'Ft. Pierce, FL',
     hours: '2 Service Hours',
     photo: beachCleanupPhoto,
     photoAlt: 'Beach Clean-Up 2026 collage of club members collecting trash on the beach',
