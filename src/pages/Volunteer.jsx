@@ -19,7 +19,7 @@ const PREFERS_REDUCED_MOTION =
 const projects = [
   {
     title: 'Kids Fishing Clinic',
-    status: '8am-11am, November 28, 2026',
+    status: 'November 28, 2026',
     location: 'Vero Beach, FL',
     hours: '3 Service Hours',
     photo: kidsFishingClinicPhoto,
