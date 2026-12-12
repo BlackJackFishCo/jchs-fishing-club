@@ -51,29 +51,33 @@
   grid-column: 1 / -1;
 }
 
+.volunteer-card__wide-media {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.volunteer-card__wide-media .volunteer-card__flyer-thumb {
+  width: 100%;
+}
+
 .volunteer-card__wide-photo {
   width: 100%;
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 10px;
   display: block;
 }
 
-.volunteer-card__wide-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at 30% 20%, var(--color-royal-light), var(--color-royal-dim));
-  border: 1px dashed rgba(245, 197, 24, 0.35);
-  color: var(--color-muted);
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 @media (max-width: 620px) {
+  .volunteer-card__wide-media {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
   .volunteer-card__wide-photo {
-    aspect-ratio: 4 / 3;
+    grid-column: 1 / -1;
   }
 }
 

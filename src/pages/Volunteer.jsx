@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import mangLogo from '../assets/sponsor-mang.png'
 import seaSafeLogo from '../assets/sponsor-project-seasafe.png'
 import waterwayCleanupFlyer from '../assets/waterway-cleanup-flyer.jpg'
+import waterwayCleanupPhoto from '../assets/waterway-cleanup-photo.jpg'
 import kidsFishingClinicPhoto from '../assets/kids-fishing-clinic-2026.jpg'
 import { useRoster } from '../data/roster.js'
 import { useAdminAuth } from '../data/auth.js'
@@ -31,6 +32,23 @@ const projects = [
       'For the Month of December we will have a Virtual Waterway Clean-up. You can go by yourself or with friends to clean up our waterways. Please look at the tips in the PDF File. When finished log one picture of trash collected just like a caught fish here.',
     hours: '1 Service Hour',
     trashLog: true,
+    flyer: '/jchsfc-waterway-cleanup-flyer.pdf',
+    flyerImage: waterwayCleanupFlyer,
+    flyerAlt: 'Virtual Meetup Waterway Cleanup instructions flyer',
+  },
+  {
+    // Full-width card between the first and second row.
+    key: 'waterway-cleanup-wide',
+    wide: true,
+    title: 'Virtual Waterway Clean-up',
+    status: 'December 2026',
+    location: 'Florida',
+    description:
+      'For the Month of December we will have a Virtual Waterway Clean-up. You can go by yourself or with friends to clean up our waterways. Please look at the tips in the PDF File. When finished log one picture of trash collected just like a caught fish here.',
+    hours: '1 Service Hour',
+    trashLog: true,
+    widePhoto: waterwayCleanupPhoto,
+    widePhotoAlt: 'Waterway Clean-Up, any day in December: log your trash and earn 1 service hour',
     flyer: '/jchsfc-waterway-cleanup-flyer.pdf',
     flyerImage: waterwayCleanupFlyer,
     flyerAlt: 'Virtual Meetup Waterway Cleanup instructions flyer',
@@ -66,29 +84,6 @@ const projects = [
     ],
   },
 ]
-
-// Full-width photo card shown between the first and second row of event cards.
-// To add the real photo: import it above and set `photo` here.
-const featuredPhoto = {
-  title: 'Club Volunteers in Action',
-  photo: null,
-  photoAlt: 'JCHS Fishing Club members volunteering',
-}
-
-function FeaturedPhotoCard({ title, photo, photoAlt }) {
-  return (
-    <article className="volunteer-card card volunteer-card--wide">
-      <h3>{title}</h3>
-      {photo ? (
-        <img className="volunteer-card__wide-photo" src={photo} alt={photoAlt} />
-      ) : (
-        <div className="volunteer-card__wide-photo volunteer-card__wide-placeholder">
-          <span>Photo coming soon</span>
-        </div>
-      )}
-    </article>
-  )
-}
 
 function TrashPhotoThumb({ entries }) {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -319,11 +314,10 @@ function Volunteer() {
       </div>
 
       <div className="volunteer-grid">
-        {projects.map((p, i) => [
-          i === 2 && <FeaturedPhotoCard key="featured-photo" {...featuredPhoto} />,
+        {projects.map((p) => (
           <article
-            key={p.title}
-            className={`volunteer-card card${p.trashLog ? ' volunteer-card--clickable' : ''}`}
+            key={p.key || p.title}
+            className={`volunteer-card card${p.wide ? ' volunteer-card--wide' : ''}${p.trashLog ? ' volunteer-card--clickable' : ''}`}
             onClick={p.trashLog ? () => setTrashModalOpen(true) : undefined}
             role={p.trashLog ? 'button' : undefined}
             tabIndex={p.trashLog ? 0 : undefined}
@@ -346,7 +340,32 @@ function Volunteer() {
             {p.photo && (
               <img className="volunteer-card__photo" src={p.photo} alt={p.photoAlt || p.title} />
             )}
-            {(p.trashLog || p.flyerImage) && (
+            {p.wide && (
+              <div className="volunteer-card__wide-media">
+                <img
+                  className="volunteer-card__wide-photo"
+                  src={p.widePhoto}
+                  alt={p.widePhotoAlt}
+                />
+                <FlyerThumb image={p.flyerImage} href={p.flyer} alt={p.flyerAlt} />
+                {!trashLoading && (
+                  <div className="volunteer-card__media-trash">
+                    <TrashPhotoThumb entries={trashEntries} />
+                    <button
+                      type="button"
+                      className="btn btn-solid volunteer-card__log-btn"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setTrashModalOpen(true)
+                      }}
+                    >
+                      Log Trash Here
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+            {!p.wide && (p.trashLog || p.flyerImage) && (
               <div className="volunteer-card__media">
                 {p.trashLog && !trashLoading && (
                   <div className="volunteer-card__media-trash">
@@ -424,8 +443,8 @@ function Volunteer() {
                 )}
               </div>
             )}
-          </article>,
-        ])}
+          </article>
+        ))}
       </div>
 
       <section className="card volunteer-cta">
