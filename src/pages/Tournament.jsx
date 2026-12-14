@@ -19,7 +19,6 @@ import {
 } from '../data/tournamentLeaderboard.js'
 import inshoreSlamLogo from '../assets/inshore-slam-logo.png'
 import ClubCrest from '../components/ClubCrest.jsx'
-import SocialLinks from '../components/SocialLinks.jsx'
 import snookFish from '../assets/sponsor-tier-snook.png'
 import redfishFish from '../assets/sponsor-tier-redfish.png'
 import troutFish from '../assets/sponsor-tier-trout.png'
@@ -520,7 +519,10 @@ function HomeSection() {
             Think you&apos;ve got what it takes to boat the biggest inshore SLAM on the Treasure
             Coast?
           </p>
-          <p className="tournament-home__prove">Prove it.</p>
+          <p className="tournament-home__prove">
+            <span>Prove it.</span>
+            <span className="tournament-home__date">August 28, 2027</span>
+          </p>
           <p>
             Join us for the John Carroll High School Inshore Slam, a charity inshore fishing
             tournament battling it out for the biggest Snook, Redfish, and Trout. 100% of proceeds
@@ -537,7 +539,6 @@ function HomeSection() {
       </div>
       <div className="tournament-home__sign-off">
         <p className="tournament-home__proceeds">Let&apos;s go fishing!</p>
-        <SocialLinks className="tournament-home__social" />
       </div>
     </section>
   )

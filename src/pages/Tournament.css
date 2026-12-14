@@ -104,10 +104,6 @@
   margin-top: 1rem;
 }
 
-.tournament-home__social {
-  grid-column: 2;
-}
-
 .social-links {
   margin-left: auto;
 }
@@ -149,6 +145,10 @@ a.social-links__link:focus-visible {
   font-size: 1.3rem;
   color: var(--color-white);
   letter-spacing: 0.04em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1rem;
 }
 
 .tournament-home__proceeds {
