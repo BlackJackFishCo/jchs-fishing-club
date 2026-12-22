@@ -5,7 +5,7 @@ import captainsForCleanWaterLogo from '../assets/sponsor-captains-for-clean-wate
 import fwcLogo from '../assets/fwc-logo.png'
 import ccaStarLogo from '../assets/sponsor-cca-star.png'
 import doaLuresLogo from '../assets/sponsor-doa-lures.png'
-import yetiLogo from '../assets/sponsor-yeti.png'
+import shurholdLogo from '../assets/sponsor-shurhold.png'
 import blackPearlMetalLogo from '../assets/sponsor-black-pearl-metal.png'
 import sailfishBrewingLogo from '../assets/sponsor-sailfish-brewing.png'
 import './SponsorStrip.css'
@@ -119,16 +119,16 @@ export function SponsorLogos() {
       </a>
 
       <a
-        href="https://www.yeti.com/"
+        href="https://shurhold.com"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="YETI website"
+        aria-label="Shurhold website"
         className="home-sponsor-strip__logo"
       >
         <img
-          className="home-sponsor-strip__logo--yeti"
-          src={yetiLogo}
-          alt="YETI logo"
+          className="home-sponsor-strip__logo--shurhold"
+          src={shurholdLogo}
+          alt="Shurhold logo"
         />
       </a>
 
